@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "ape_magic_matches": true,
+    "linux_payload_matches": true,
+    "macos_payload_matches": true,
+    "windows_payload_matches": true,
+    "zip_names_exact": true
+  },
+  "claim_boundary": "Reuses an existing Origamold APE envelope prefix and replaces only deterministic embedded payload ZIP entries.",
+  "envelope": "external:Origamold.ape",
+  "envelope_sha256": "f4d164d92081006c658a03ab54be3a487fc523761ecf96420eae41f868cbe364",
+  "output": "bin/OpenEncoder.com",
+  "output_sha256": "a47260a15fb3822b1abe4549333c314c220a52e9c01c8fe0ca650950b7b1e618",
+  "payloads": {
+    "Origamold.exe": {
+      "path": "external:Origamold.exe",
+      "sha256": "ed02853a1f0e1315019d1366a991f04ea35ffef8f459ee7b70052f03e34edc0e"
+    },
+    "OrigamoldTui-linux-x86_64": {
+      "path": "external:OrigamoldTui-linux-x86_64",
+      "sha256": "965c646e9092070b8da79613de94a8e91301f6855a6bbae10575fe56c9e783fb"
+    },
+    "OrigamoldTui-macos-x86_64": {
+      "path": "external:OrigamoldTui-macos-x86_64",
+      "sha256": "a81171d4b5dcf8f9ddfdd54043308cf369c72bc1be484d49ae3780bb39ff95d4"
+    }
+  },
+  "prefix_byte_count": 690426,
+  "proof_passed": true,
+  "schema_version": "openencoder-origamold-masterfield-ape-package-v1",
+  "zip_hashes": {
+    "Origamold.exe": "ed02853a1f0e1315019d1366a991f04ea35ffef8f459ee7b70052f03e34edc0e",
+    "OrigamoldTui-linux-x86_64": "965c646e9092070b8da79613de94a8e91301f6855a6bbae10575fe56c9e783fb",
+    "OrigamoldTui-macos-x86_64": "a81171d4b5dcf8f9ddfdd54043308cf369c72bc1be484d49ae3780bb39ff95d4"
+  },
+  "zip_names": [
+    "Origamold.exe",
+    "OrigamoldTui-linux-x86_64",
+    "OrigamoldTui-macos-x86_64"
+  ],
+  "zip_offset": 690426
+}

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".json", ".md", ".py", ".zig", ".toml", ".yml", ".yaml", ".txt", ".cfg", ".ini"}
 TEXT_NAMES = {"LICENSE", "LICENSE-COMMERCIAL", "CHANGELOG", "CONTRIBUTING", "SECURITY"}
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
-BINARY_PATHS = {"bin/openencoder-origamold.ape"}
+BINARY_PATHS = {"bin/OpenEncoder.com"}
 PRIVATE_TERMS = [
     "/home/" + "jus" + "ti",
     "Users\\" + "jus" + "ti",
