@@ -24,7 +24,7 @@ jobs:
           scripts/prove_reference_replay.py
           scripts/prove_msmarco_replay.py
           scripts/prove_msmarco_full_parity.py
-          scripts/prove_origamold_ape.py
+          scripts/package_origamold_masterfield_ape.py
           scripts/release_privacy_scan.py
           tests/test_client_field_encoder_smoke.py
       - name: Validate requirements JSON
@@ -49,17 +49,19 @@ jobs:
       - name: Verify Groth16 positive and tamper fixture
         run: python3 client_field_encoder.py verify --proof docs/proofs/groth16_verification_proof.json
 
-  origamold_ape:
+  openencoder_ape:
     if: ${{ github.event_name == 'workflow_dispatch' || github.repository_visibility == 'public' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: mlugg/setup-zig@v2
-        with:
-          version: 0.16.0
-      - name: Build Origamold APE payload
-        run: zig build
-      - name: Test Origamold APE payload
-        run: zig build test
-      - name: Prove Origamold APE
-        run: python3 scripts/prove_origamold_ape.py
+      - name: OpenEncoder.com self-check
+        run: sh bin/OpenEncoder.com --self-check
+      - name: OpenEncoder.com app inventory
+        run: sh bin/OpenEncoder.com --list-apps
+      - name: OpenEncoder.com synthetic E2E
+        run: >-
+          sh bin/OpenEncoder.com --synthetic-e2e
+          --app openencoder
+          --documents "OpenEncoder Linux portable proof document. The answer is recovered from the local RAM ledger."
+          --question "Where is the answer recovered from?"
+          --answer-output /tmp/openencoder_linux_ape_answer.txt

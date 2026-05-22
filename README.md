@@ -81,7 +81,7 @@ Send only the generated request payload and the non-secret submission manifest.
 
 ## Quick start
 
-OpenEncoder has no PyTorch, model weights, vector database, or heavy ML dependency. Install the package once so the required BN254 Groth16 pairing dependency is present for `emit`, `decode`, and `verify`. The optional Python `gui` command depends on host Tkinter support. The optional Origamold APE is a multi-OS release-command shell over the OpenEncoder Python workflow.
+OpenEncoder has no PyTorch, model weights, vector database, or heavy ML dependency. Install the package once so the required BN254 Groth16 pairing dependency is present for `emit`, `decode`, and `verify`. The optional Python `gui` command depends on host Tkinter support. The checked-in `bin/OpenEncoder.com` file is the single-file OpenEncoder launcher for GUI and portable smoke checks.
 
 Use **file-backed inputs** for demos that need local answer recovery. Literal `--corpus` and `--query` inputs are useful for encoding smoke tests, but file paths are easier to verify during decode because the ledger can re-read and hash-check the source files.
 
@@ -178,7 +178,21 @@ The decoder writes JSON output and, when possible, a `.txt` report with monospac
 python3 client_field_encoder.py gui
 ```
 
-GUI mode requires Python Tkinter on the host system. This is the lightweight cross-platform debugging UI. The Origamold APE below is the multi-OS release-command shell for users who want a compiled entry point.
+GUI mode requires Python Tkinter on the host system. This is the lightweight cross-platform debugging UI.
+
+### 8. Run the single-file launcher
+
+```bash
+sh bin/OpenEncoder.com --self-check
+sh bin/OpenEncoder.com --list-apps
+sh bin/OpenEncoder.com --synthetic-e2e \
+  --app openencoder \
+  --documents "OpenEncoder Linux portable proof document. The answer is recovered from the local RAM ledger." \
+  --question "Where is the answer recovered from?" \
+  --answer-output /tmp/openencoder_linux_ape_answer.txt
+```
+
+`bin/OpenEncoder.com` is the public release file to hand to users for the launcher lane. Windows double-click opens the dark OpenEncoder desktop workflow. Linux/WSL runs through `sh`. The checked-in proof artifacts cover package integrity, Linux/WSL synthetic encode/decode, and Windows visible-control frontend automation. macOS payload packaging is present, but ordinary macOS click/open claims still need a host receipt before they appear in public copy.
 
 ## Protocol flow
 
@@ -291,7 +305,8 @@ Generated: 2026-05-21
 | Requirements command          | valid JSON  | PASS     | docs/proofs/requirements_validation.json   |
 | Groth16 topology proof        | emit/decode | PASS     | docs/proofs/reference_replay_proof.json    |
 | Groth16 BN254 verify          | valid/tamper| PASS     | docs/proofs/groth16_verification_proof.json |
-| Origamold APE proof          | build/check | PASS     | docs/proofs/origamold_ape_proof.json  |
+| OpenEncoder.com package        | payload hash| PASS     | docs/proofs/openencoder_origamold_masterfield_ape_package_receipt.json |
+| Windows frontend E2E           | UI encode/decode | PASS  | docs/proofs/openencoder_windows_frontend_e2e_proof.json |
 +-------------------------------+-------------+----------+--------------------------------------------+
 
 Measured full-cache result:
@@ -338,11 +353,13 @@ openencoder/
   pyproject.toml                   # minimal Python project metadata
   examples/                        # tiny runnable sample corpus + query
   tests/                           # focused smoke and integrity tests
+  bin/
+    OpenEncoder.com                 # canonical single-file OpenEncoder APE launcher
   scripts/
     prove_reference_replay.py       # deterministic reference replay proof
     prove_msmarco_replay.py         # MS MARCO replay proof harness
     prove_msmarco_full_parity.py    # full MS MARCO parity proof harness
-    prove_origamold_ape.py         # Origamold APE build/self-check proof
+    package_origamold_masterfield_ape.py # OpenEncoder.com package receipt helper
     release_privacy_scan.py         # public-release private-data scanner
   docs/
     BENCHMARKS.md                  # benchmark dashboard scaffold
@@ -351,14 +368,12 @@ openencoder/
     PATENT_REFERENCE.md            # public-safe patent citation checklist
     README_DESIGN_NOTES.md         # README structure sources and design rationale
     RELEASE_CHECKLIST.md           # public-release readiness gate
-    ORIGAMOLD_APE.md            # Origamold APE notes
-  .github/workflows/ci.yml         # Python, privacy, Groth16, and Origamold APE CI
+    OPENENCODER_APE.md            # OpenEncoder.com launcher notes
+  .github/workflows/ci.yml         # Python, privacy, Groth16, and OpenEncoder.com CI
   SECURITY.md                      # security and private-data reporting policy
   CONTRIBUTING.md                  # contribution boundary and test expectations
   CHANGELOG.md                     # release history
   openencoder_logo.png              # project logo asset
-  build.zig                        # optional Origamold APE payload build matrix
-  src/openencoder_origamold_payload.zig # OpenEncoder Origamold payload source
 ```
 
 ## CLI surface
@@ -382,7 +397,7 @@ Validation installs the required Groth16 dependency and runs the proof-backed pa
 
 ```bash
 python3 -m pip install . pytest
-python3 -m py_compile client_field_encoder.py openencoder_groth16.py scripts/prove_reference_replay.py scripts/prove_msmarco_replay.py scripts/prove_msmarco_full_parity.py scripts/prove_origamold_ape.py scripts/release_privacy_scan.py
+python3 -m py_compile client_field_encoder.py openencoder_groth16.py scripts/prove_reference_replay.py scripts/prove_msmarco_replay.py scripts/prove_msmarco_full_parity.py scripts/package_origamold_masterfield_ape.py scripts/release_privacy_scan.py
 python3 client_field_encoder.py requirements > /tmp/openencoder_requirements.json
 python3 -m json.tool /tmp/openencoder_requirements.json >/dev/null
 python3 scripts/release_privacy_scan.py
@@ -423,34 +438,38 @@ To reproduce the dataset cache and full parity proof on another machine, follow 
 The checked-in Groth16 artifact verifies a positive BN254 pairing-equation fixture and a tampered negative fixture. The reference replay artifact proves the current encode -> emit -> decode topology path, including Groth16 proof verification during decode.
 
 
-Optional Origamold APE validation, if Zig is installed:
+OpenEncoder.com launcher validation:
 
 ```bash
-zig build
-zig build test
-python3 scripts/prove_origamold_ape.py
+sh bin/OpenEncoder.com --self-check
+sh bin/OpenEncoder.com --list-apps
+sh bin/OpenEncoder.com --synthetic-e2e \
+  --app openencoder \
+  --documents "OpenEncoder Linux portable proof document. The answer is recovered from the local RAM ledger." \
+  --question "Where is the answer recovered from?" \
+  --answer-output /tmp/openencoder_linux_ape_answer.txt
 ```
 
 For the release burn-down and Patent Reference Edition boundary, see
 `docs/PATENT_REFERENCE_EDITION_MATRIX.md`.
 
-## Origamold APE
+## OpenEncoder APE
 
-A separate Origamold APE build provides a multi-OS OpenEncoder launcher while the Python encoder remains the source of truth. The APE dispatches release commands such as requirements, Groth16 verification, and reference replay without embedding a second encoder.
+`bin/OpenEncoder.com` is the canonical single-file OpenEncoder launcher artifact. On Windows it opens the dark desktop workflow. On Linux/WSL it exposes portable self-check, app inventory, package, and synthetic encode/decode commands.
 
 ```text
 +-------------------+---------------------------------------------------+
 | Surface           | Status                                            |
 +-------------------+---------------------------------------------------+
-| Native entry      | Origamold APE over OpenEncoder commands           |
-| Payload source    | src/openencoder_origamold_payload.zig             |
-| Python bridge     | runs client_field_encoder.py and proof scripts    |
-| Proof artifact    | docs/proofs/origamold_ape_proof.json             |
+| Native entry      | bin/OpenEncoder.com                                  |
+| Payload source    | external release payloads; hashes bound in receipt |
+| Runtime bridge    | embedded platform payloads; no Python dispatch in launcher smoke |
+| Proof artifact    | docs/proofs/openencoder_origamold_masterfield_ape_package_receipt.json |
 | Leakage rule      | OpenEncoder vocabulary only                       |
 +-------------------+---------------------------------------------------+
 ```
 
-Details: `docs/ORIGAMOLD_APE.md`.
+Details: `docs/OPENENCODER_APE.md`.
 
 ## Field-service integration checklist
 

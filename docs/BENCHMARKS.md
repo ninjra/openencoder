@@ -24,7 +24,8 @@ Generated:   2026-05-21
 | 08 | Fail-closed decode         | all blockers   | PASS           | tests/test_client_field_encoder_smoke.py |
 | 09 | CLI smoke                  | pass           | PASS           | pytest smoke output          |
 | 10 | Groth16 BN254 verifier      | valid/tamper   | PASS           | docs/proofs/groth16_verification_proof.json |
-| 11 | Origamold APE proof     | build/check    | PASS           | docs/proofs/origamold_ape_proof.json |
+| 11 | OpenEncoder.com package    | payload hash   | PASS           | docs/proofs/openencoder_origamold_masterfield_ape_package_receipt.json |
+| 12 | Windows frontend E2E       | UI encode/decode | PASS         | docs/proofs/openencoder_windows_frontend_e2e_proof.json |
 +----+----------------------------+----------------+----------------+------------------------------+
 
 FULLBAR PROOF: NOT CLAIMED
@@ -210,7 +211,9 @@ Each benchmark update should include checked-in machine-readable artifacts under
 | msmarco_full_parity_proof.json | full local cache encode/decode parity proof      |
 | requirements_validation.json | requirements command JSON validation output       |
 | groth16_verification_proof.json | BN254 Groth16 positive/tampered verification proof |
-| origamold_ape_proof.json | Origamold APE build, self-check, extraction, hash, and leakage audit |
+| openencoder_origamold_masterfield_ape_package_receipt.json | OpenEncoder.com embedded payload package receipt |
+| openencoder_windows_frontend_e2e_proof.json | Windows visible-control frontend encode/decode proof |
+| openencoder_linux_ape_e2e_proof.json | Linux/WSL portable launcher encode/decode proof |
 | tests/test_client_field_encoder_smoke.py | fail-closed, privacy, CLI smoke checks |
 +----------------------------+------------------------------------------------------+
 ```
@@ -285,13 +288,21 @@ Dataset links:
 +-------------------------------+-----------------------------------------------+
 ```
 
-## Origamold APE Proof
+## OpenEncoder APE Proof
 
-The optional Origamold APE is validated by `scripts/prove_origamold_ape.py`.
-It builds the single Zig payload source, wraps the Origamold APE, runs APE and extracted-payload self-checks, hashes the binary and payloads, and scans release bytes for forbidden terms.
+`bin/OpenEncoder.com` is validated by direct launcher smoke checks and checked-in proof receipts.
 
 ```bash
-python3 scripts/prove_origamold_ape.py
+sh bin/OpenEncoder.com --self-check
+sh bin/OpenEncoder.com --list-apps
+sh bin/OpenEncoder.com --synthetic-e2e \
+  --app openencoder \
+  --documents "OpenEncoder Linux portable proof document. The answer is recovered from the local RAM ledger." \
+  --question "Where is the answer recovered from?" \
+  --answer-output /tmp/openencoder_linux_ape_answer.txt
 ```
 
-The proof artifact is `docs/proofs/origamold_ape_proof.json`.
+The package receipt is `docs/proofs/openencoder_origamold_masterfield_ape_package_receipt.json`.
+The Windows frontend proof is `docs/proofs/openencoder_windows_frontend_e2e_proof.json`.
+The Linux/WSL portable proof is `docs/proofs/openencoder_linux_ape_e2e_proof.json`.
+macOS payload packaging is present, but ordinary macOS click/open claims still need a host receipt before they appear in public copy.

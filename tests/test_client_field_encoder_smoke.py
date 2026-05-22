@@ -365,10 +365,10 @@ def test_ci_runs_on_push_pull_request_and_snark() -> None:
     assert "push:" in workflow
     assert "pull_request:" in workflow
     assert "scripts/release_privacy_scan.py" in workflow
-    assert "scripts/prove_origamold_ape.py" in workflow
+    assert "scripts/package_origamold_masterfield_ape.py" in workflow
     assert "python3 -m pip install . pytest" in workflow
     assert "docs/proofs/groth16_verification_proof.json" in workflow
-    assert "zig build test" in workflow
+    assert "sh bin/OpenEncoder.com --synthetic-e2e" in workflow
 
 
 def test_repository_public_files_do_not_contain_private_paths_or_contacts() -> None:

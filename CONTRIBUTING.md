@@ -29,8 +29,9 @@ python3 -m json.tool /tmp/openencoder_requirements.json >/dev/null
 python3 -m pytest tests/test_client_field_encoder_smoke.py -q --tb=short
 ```
 
-If Zig is installed:
+Launcher smoke:
 
 ```bash
-zig build
+sh bin/OpenEncoder.com --self-check
+sh bin/OpenEncoder.com --list-apps
 ```

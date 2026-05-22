@@ -17,19 +17,19 @@ This checklist must pass before changing the GitHub repository from private to p
 | 07 | Unresolved reference fixture         | unresolved references counted |
 | 08 | Release privacy scan                 | no private paths or contacts  |
 | 09 | Patent wording                       | patent pending only           |
-| 10 | Origamold APE docs                | OpenEncoder-only boundary     |
+| 10 | OpenEncoder APE docs                | canonical OpenEncoder.com path |
 | 11 | MS MARCO reproduction docs           | public links + no raw text    |
 | 12 | Groth16 verifier                     | positive + tampered fixtures  |
 | 13 | GitHub Actions CI                    | push + PR + Groth16 + launcher lanes |
 +----+--------------------------------------+-------------------------------+
 ```
 
-Optional gate when Zig is installed:
+Launcher gate:
 
 ```bash
-zig build
-zig build test
-python3 scripts/prove_origamold_ape.py
+sh bin/OpenEncoder.com --self-check
+sh bin/OpenEncoder.com --list-apps
+sh bin/OpenEncoder.com --synthetic-e2e --app openencoder --documents "OpenEncoder Linux portable proof document. The answer is recovered from the local RAM ledger." --question "Where is the answer recovered from?" --answer-output /tmp/openencoder_linux_ape_answer.txt
 ```
 
 The implementation burn-down lives in `docs/PATENT_REFERENCE_EDITION_MATRIX.md`.
@@ -56,4 +56,5 @@ Do not make the repository public until:
 4. `docs/MSMARCO_REPRODUCTION.md` explains how to recreate the public proof from the public dataset source,
 5. `scripts/release_privacy_scan.py` passes from a fresh checkout,
 6. the Groth16 verifier fixture passes with `py-ecc` installed and the tampered fixture fails closed,
-7. public CI is configured for push, pull request, focused tests, release privacy scan, Groth16 verification, and Origamold APE validation.
+7. public CI is configured for push, pull request, focused tests, release privacy scan, Groth16 verification, and OpenEncoder.com launcher validation, and
+8. Windows/macOS ordinary click/open claims are backed by receipts from those operating systems before they appear in public copy.
