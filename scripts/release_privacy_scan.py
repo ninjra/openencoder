@@ -15,29 +15,27 @@ TEXT_SUFFIXES = {".json", ".md", ".py", ".zig", ".toml", ".yml", ".yaml", ".txt"
 TEXT_NAMES = {"LICENSE", "LICENSE-COMMERCIAL", "CHANGELOG", "CONTRIBUTING", "SECURITY"}
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 BINARY_PATHS = {"bin/OpenEncoder.com"}
-PRIVATE_TERMS = [
-    "/home/" + "jus" + "ti",
-    "Users\\" + "jus" + "ti",
-    "wsl." + "local" + "host",
-    "00301-" + "Ram",
-    "PCT " + "Request",
-    "signed_" + "asfiled",
-    "patent-attorney-" + "freeze",
-    "encoder-patent-attorney-" + "freeze",
-    "open" + "gravi" + "tas",
-    "ioni" + "zer",
-    "gravi" + "tas",
-    "zk" + "voo",
-    "ll" + "m-",
-    "Q" + "wen",
-    "Har" + "rier",
-    "127.0." + "0.1",
-    "local" + "host",
-    "win" + "32",
-    "windows " + "gui",
+LOCAL_DENYLIST = ROOT / ".release-privacy-denylist.local"
+PUBLIC_TERM_PATTERNS = [
+    re.compile(r"/home/[A-Za-z0-9._-]+"),
+    re.compile(r"Users\\[A-Za-z0-9._-]+", re.IGNORECASE),
+    re.compile(r"\\\\wsl\.localhost\\[^\\\s]+", re.IGNORECASE),
+    re.compile(r"\bPCT\s+Request\b", re.IGNORECASE),
+    re.compile(r"\bsigned[_-]asfiled\b", re.IGNORECASE),
+    re.compile(r"\bpatent[-_]attorney[-_]", re.IGNORECASE),
 ]
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ALLOWED_BINARY_EMAILS = {"millert" + "@openbsd.org", "H@t" + ".IIEA"}
+
+
+def local_terms() -> list[str]:
+    if not LOCAL_DENYLIST.is_file():
+        return []
+    return [
+        line.strip()
+        for line in LOCAL_DENYLIST.read_text(encoding="utf-8", errors="replace").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
 
 
 def git_files() -> list[Path]:
@@ -69,14 +67,13 @@ def should_scan(path: Path) -> bool:
 
 def scan_text(path: Path, text: str) -> list[dict[str, str]]:
     findings: list[dict[str, str]] = []
-    terms = PRIVATE_TERMS
-    if is_binary_release_artifact(path):
-        # Compilers and standard libraries may embed generic networking strings;
-        # binary release gates focus on project/private identifiers and paths.
-        terms = [term for term in PRIVATE_TERMS if term not in {"127.0." + "0.1", "local" + "host", "win" + "32"}]
-    for term in terms:
+    patterns = PUBLIC_TERM_PATTERNS
+    for pattern in patterns:
+        if pattern.search(text):
+            findings.append({"path": str(path.relative_to(ROOT)), "pattern": pattern.pattern})
+    for term in local_terms():
         if term in text:
-            findings.append({"path": str(path.relative_to(ROOT)), "pattern": term})
+            findings.append({"path": str(path.relative_to(ROOT)), "pattern": "local_denylist_term"})
     emails = set(EMAIL_RE.findall(text))
     if is_binary_release_artifact(path):
         emails = emails - ALLOWED_BINARY_EMAILS

@@ -10,6 +10,7 @@ decoded_answers.json
 decoded_answers.txt
 config.json
 *.local.json
+.release-privacy-denylist.local
 .zig-cache/
 zig-out/
 # Build outputs
