@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.repository_visibility == 'public' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Python dependencies
+        run: python3 -m pip install . pytest
+      - name: Compile Python surfaces
+        run: >-
+          python3 -m py_compile
+          client_field_encoder.py
+          openencoder_groth16.py
+          scripts/prove_reference_replay.py
+          scripts/prove_msmarco_replay.py
+          scripts/prove_msmarco_full_parity.py
+          scripts/prove_origamold_release.py
+          scripts/release_privacy_scan.py
+          tests/test_client_field_encoder_smoke.py
+      - name: Validate requirements JSON
+        run: |
+          python3 client_field_encoder.py requirements > /tmp/openencoder_requirements.json
+          python3 -m json.tool /tmp/openencoder_requirements.json >/dev/null
+      - name: Run release privacy scan
+        run: python3 scripts/release_privacy_scan.py
+      - name: Run focused tests
+        run: python3 -m pytest tests/test_client_field_encoder_smoke.py -q --tb=short
+
+  snark:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.repository_visibility == 'public' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Groth16 dependencies
+        run: python3 -m pip install .
+      - name: Verify Groth16 positive and tamper fixture
+        run: python3 client_field_encoder.py verify --proof docs/proofs/groth16_verification_proof.json
+
+  origamold:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.repository_visibility == 'public' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.16.0
+      - name: Build Origamold launcher
+        run: zig build
+      - name: Test Origamold launcher
+        run: zig build test
+      - name: Prove Origamold launcher
+        run: python3 scripts/prove_origamold_release.py
