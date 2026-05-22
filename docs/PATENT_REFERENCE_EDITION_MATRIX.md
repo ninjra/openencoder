@@ -41,7 +41,7 @@ packet paths into this repository.
 | 10 | Compatibility-gated decode           | Implemented                   | Keep fail-closed              |
 | 11 | Groth16 BN254 verifier              | Implemented                   | Keep valid/tamper fixtures    |
 | 12 | Fidelity ladder                      | Not implemented               | Add only when tested          |
-| 13 | Native launcher                   | Native command shell          | Keep Python as source truth   |
+| 13 | Origamold APE                     | Multi-OS command shell        | Keep Python as source truth   |
 +----+--------------------------------------+-------------------------------+-------------------------------+
 ```
 

@@ -16,8 +16,8 @@ const release_targets = [_]ReleaseTarget{
         .target = .{ .cpu_arch = .x86_64, .os_tag = .windows, .abi = .gnu },
     },
     .{
-        .id = "aarch64-macos",
-        .target = .{ .cpu_arch = .aarch64, .os_tag = .macos },
+        .id = "x86_64-macos",
+        .target = .{ .cpu_arch = .x86_64, .os_tag = .macos },
     },
 };
 
@@ -27,14 +27,14 @@ pub fn build(b: *std.Build) void {
     inline for (release_targets) |record| {
         const target = b.resolveTargetQuery(record.target);
         const root_module = b.createModule(.{
-            .root_source_file = b.path("src/openencoder_launcher.zig"),
+            .root_source_file = b.path("src/openencoder_origamold_payload.zig"),
             .target = target,
             .optimize = optimize,
             .link_libc = false,
         });
 
         const exe = b.addExecutable(.{
-            .name = "openencoder",
+            .name = "openencoder-origamold-payload",
             .root_module = root_module,
         });
         exe.root_module.strip = true;
@@ -47,13 +47,13 @@ pub fn build(b: *std.Build) void {
 
     const native_target = b.standardTargetOptions(.{});
     const native_module = b.createModule(.{
-        .root_source_file = b.path("src/openencoder_launcher.zig"),
+        .root_source_file = b.path("src/openencoder_origamold_payload.zig"),
         .target = native_target,
         .optimize = optimize,
     });
     native_module.strip = true;
     const tests = b.addTest(.{ .root_module = native_module });
     const run_tests = b.addRunArtifact(tests);
-    const test_step = b.step("test", "Run OpenEncoder native launcher Zig tests");
+    const test_step = b.step("test", "Run OpenEncoder Origamold payload Zig tests");
     test_step.dependOn(&run_tests.step);
 }

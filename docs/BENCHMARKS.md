@@ -24,7 +24,7 @@ Generated:   2026-05-21
 | 08 | Fail-closed decode         | all blockers   | PASS           | tests/test_client_field_encoder_smoke.py |
 | 09 | CLI smoke                  | pass           | PASS           | pytest smoke output          |
 | 10 | Groth16 BN254 verifier      | valid/tamper   | PASS           | docs/proofs/groth16_verification_proof.json |
-| 11 | Native launcher proof     | build/check    | PASS           | docs/proofs/native_launcher_proof.json |
+| 11 | Origamold APE proof     | build/check    | PASS           | docs/proofs/origamold_ape_proof.json |
 +----+----------------------------+----------------+----------------+------------------------------+
 
 FULLBAR PROOF: NOT CLAIMED
@@ -210,7 +210,7 @@ Each benchmark update should include checked-in machine-readable artifacts under
 | msmarco_full_parity_proof.json | full local cache encode/decode parity proof      |
 | requirements_validation.json | requirements command JSON validation output       |
 | groth16_verification_proof.json | BN254 Groth16 positive/tampered verification proof |
-| native_launcher_proof.json | Native launcher build, self-check, hash, and leakage audit |
+| origamold_ape_proof.json | Origamold APE build, self-check, extraction, hash, and leakage audit |
 | tests/test_client_field_encoder_smoke.py | fail-closed, privacy, CLI smoke checks |
 +----------------------------+------------------------------------------------------+
 ```
@@ -285,14 +285,13 @@ Dataset links:
 +-------------------------------+-----------------------------------------------+
 ```
 
-## Native Launcher Proof
+## Origamold APE Proof
 
-The optional native launcher is validated by `scripts/prove_native_launcher.py`.
-It builds the single Zig source, runs the launcher self-check, hashes the binary
-and source files, and scans the build transcript for release-forbidden terms.
+The optional Origamold APE is validated by `scripts/prove_origamold_ape.py`.
+It builds the single Zig payload source, wraps the Origamold APE, runs APE and extracted-payload self-checks, hashes the binary and payloads, and scans release bytes for forbidden terms.
 
 ```bash
-python3 scripts/prove_native_launcher.py
+python3 scripts/prove_origamold_ape.py
 ```
 
-The proof artifact is `docs/proofs/native_launcher_proof.json`.
+The proof artifact is `docs/proofs/origamold_ape_proof.json`.

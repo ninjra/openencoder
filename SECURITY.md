@@ -9,7 +9,7 @@ Security reports should focus on the current repository surfaces:
 - `client_field_encoder.py`
 - local ledger integrity and decode behavior
 - generated request and submission-manifest hygiene
-- optional Python Tk and native launcher surfaces
+- optional Python Tk and Origamold APE surfaces
 - documentation that could cause private-data exposure or overclaiming
 
 ## Report Privately

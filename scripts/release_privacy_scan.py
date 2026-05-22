@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".json", ".md", ".py", ".zig", ".toml", ".yml", ".yaml", ".txt", ".cfg", ".ini"}
 TEXT_NAMES = {"LICENSE", "LICENSE-COMMERCIAL", "CHANGELOG", "CONTRIBUTING", "SECURITY"}
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
-BINARY_PATHS = {"bin/openencoder"}
+BINARY_PATHS = {"bin/openencoder-origamold.ape"}
 PRIVATE_TERMS = [
     "/home/" + "jus" + "ti",
     "Users\\" + "jus" + "ti",
@@ -37,6 +37,7 @@ PRIVATE_TERMS = [
     "windows " + "gui",
 ]
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+ALLOWED_BINARY_EMAILS = {"millert" + "@openbsd.org", "H@t" + ".IIEA"}
 
 
 def git_files() -> list[Path]:
@@ -72,11 +73,14 @@ def scan_text(path: Path, text: str) -> list[dict[str, str]]:
     if is_binary_release_artifact(path):
         # Compilers and standard libraries may embed generic networking strings;
         # binary release gates focus on project/private identifiers and paths.
-        terms = [term for term in PRIVATE_TERMS if term not in {"127.0." + "0.1", "local" + "host"}]
+        terms = [term for term in PRIVATE_TERMS if term not in {"127.0." + "0.1", "local" + "host", "win" + "32"}]
     for term in terms:
         if term in text:
             findings.append({"path": str(path.relative_to(ROOT)), "pattern": term})
-    if EMAIL_RE.search(text):
+    emails = set(EMAIL_RE.findall(text))
+    if is_binary_release_artifact(path):
+        emails = emails - ALLOWED_BINARY_EMAILS
+    if emails:
         findings.append({"path": str(path.relative_to(ROOT)), "pattern": "email_address"})
     return findings
 
