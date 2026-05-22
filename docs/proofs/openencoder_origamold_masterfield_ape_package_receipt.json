@@ -7,31 +7,31 @@
     "zip_names_exact": true
   },
   "claim_boundary": "Reuses an existing Origamold APE envelope prefix and replaces only deterministic embedded payload ZIP entries.",
-  "envelope": "external:Origamold.ape",
-  "envelope_sha256": "f4d164d92081006c658a03ab54be3a487fc523761ecf96420eae41f868cbe364",
+  "envelope": "bin/OpenEncoder.com",
+  "envelope_sha256": "d409b9213942e784baee7ad5bd02492f80e0e1beb0ac10f65653688b559ca2b6",
   "output": "bin/OpenEncoder.com",
-  "output_sha256": "a47260a15fb3822b1abe4549333c314c220a52e9c01c8fe0ca650950b7b1e618",
+  "output_sha256": "d409b9213942e784baee7ad5bd02492f80e0e1beb0ac10f65653688b559ca2b6",
   "payloads": {
     "Origamold.exe": {
       "path": "external:Origamold.exe",
-      "sha256": "ed02853a1f0e1315019d1366a991f04ea35ffef8f459ee7b70052f03e34edc0e"
+      "sha256": "c8684f65a86b4236012948546b58bef44392a79530c1ef150956f9e085cbcafc"
     },
     "OrigamoldTui-linux-x86_64": {
       "path": "external:OrigamoldTui-linux-x86_64",
-      "sha256": "965c646e9092070b8da79613de94a8e91301f6855a6bbae10575fe56c9e783fb"
+      "sha256": "e6d09098a232184e83b9e77c2dc8ee123ae979b502b1be2299783da3f0ba1415"
     },
     "OrigamoldTui-macos-x86_64": {
       "path": "external:OrigamoldTui-macos-x86_64",
-      "sha256": "a81171d4b5dcf8f9ddfdd54043308cf369c72bc1be484d49ae3780bb39ff95d4"
+      "sha256": "a93a2198a47d20aa1f306fb3f13a42c8f29c7de41bfef8e4df45d015d2cd04c9"
     }
   },
   "prefix_byte_count": 690426,
   "proof_passed": true,
   "schema_version": "openencoder-origamold-masterfield-ape-package-v1",
   "zip_hashes": {
-    "Origamold.exe": "ed02853a1f0e1315019d1366a991f04ea35ffef8f459ee7b70052f03e34edc0e",
-    "OrigamoldTui-linux-x86_64": "965c646e9092070b8da79613de94a8e91301f6855a6bbae10575fe56c9e783fb",
-    "OrigamoldTui-macos-x86_64": "a81171d4b5dcf8f9ddfdd54043308cf369c72bc1be484d49ae3780bb39ff95d4"
+    "Origamold.exe": "c8684f65a86b4236012948546b58bef44392a79530c1ef150956f9e085cbcafc",
+    "OrigamoldTui-linux-x86_64": "e6d09098a232184e83b9e77c2dc8ee123ae979b502b1be2299783da3f0ba1415",
+    "OrigamoldTui-macos-x86_64": "a93a2198a47d20aa1f306fb3f13a42c8f29c7de41bfef8e4df45d015d2cd04c9"
   },
   "zip_names": [
     "Origamold.exe",
