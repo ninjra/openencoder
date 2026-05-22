@@ -8,13 +8,13 @@
   },
   "claim_boundary": "Reuses an existing Origamold APE envelope prefix and replaces only deterministic embedded payload ZIP entries.",
   "envelope": "bin/OpenEncoder.com",
-  "envelope_sha256": "d409b9213942e784baee7ad5bd02492f80e0e1beb0ac10f65653688b559ca2b6",
+  "envelope_sha256": "058ae7c103c3df6b0831ded5124690273077e35f4a34e402f0e58ad9c2d440aa",
   "output": "bin/OpenEncoder.com",
-  "output_sha256": "d409b9213942e784baee7ad5bd02492f80e0e1beb0ac10f65653688b559ca2b6",
+  "output_sha256": "058ae7c103c3df6b0831ded5124690273077e35f4a34e402f0e58ad9c2d440aa",
   "payloads": {
     "Origamold.exe": {
       "path": "external:Origamold.exe",
-      "sha256": "c8684f65a86b4236012948546b58bef44392a79530c1ef150956f9e085cbcafc"
+      "sha256": "1be31c70c128ce708753234fc53a512c44238fd4cbda42a163c0f61c61d4299d"
     },
     "OrigamoldTui-linux-x86_64": {
       "path": "external:OrigamoldTui-linux-x86_64",
@@ -29,7 +29,7 @@
   "proof_passed": true,
   "schema_version": "openencoder-origamold-masterfield-ape-package-v1",
   "zip_hashes": {
-    "Origamold.exe": "c8684f65a86b4236012948546b58bef44392a79530c1ef150956f9e085cbcafc",
+    "Origamold.exe": "1be31c70c128ce708753234fc53a512c44238fd4cbda42a163c0f61c61d4299d",
     "OrigamoldTui-linux-x86_64": "e6d09098a232184e83b9e77c2dc8ee123ae979b502b1be2299783da3f0ba1415",
     "OrigamoldTui-macos-x86_64": "a93a2198a47d20aa1f306fb3f13a42c8f29c7de41bfef8e4df45d015d2cd04c9"
   },
