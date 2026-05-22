@@ -8,30 +8,30 @@
   },
   "claim_boundary": "Reuses an existing Origamold APE envelope prefix and replaces only deterministic embedded payload ZIP entries.",
   "envelope": "bin/OpenEncoder.com",
-  "envelope_sha256": "058ae7c103c3df6b0831ded5124690273077e35f4a34e402f0e58ad9c2d440aa",
+  "envelope_sha256": "97802ae390bac1fc493b6b5ee2c2799f95b04f5354a8c09fc3ac93aa04a3e8a2",
   "output": "bin/OpenEncoder.com",
-  "output_sha256": "058ae7c103c3df6b0831ded5124690273077e35f4a34e402f0e58ad9c2d440aa",
+  "output_sha256": "97802ae390bac1fc493b6b5ee2c2799f95b04f5354a8c09fc3ac93aa04a3e8a2",
   "payloads": {
     "Origamold.exe": {
       "path": "external:Origamold.exe",
-      "sha256": "1be31c70c128ce708753234fc53a512c44238fd4cbda42a163c0f61c61d4299d"
+      "sha256": "b1c222a3e763f759f42e8e821476fcd8dbb3094c629e80e74a1732a25adce6ab"
     },
     "OrigamoldTui-linux-x86_64": {
       "path": "external:OrigamoldTui-linux-x86_64",
-      "sha256": "e6d09098a232184e83b9e77c2dc8ee123ae979b502b1be2299783da3f0ba1415"
+      "sha256": "34a5ae88bf9eaec435d6cee2961145219864fd20111802ad48e755efa6d495c6"
     },
     "OrigamoldTui-macos-x86_64": {
       "path": "external:OrigamoldTui-macos-x86_64",
-      "sha256": "a93a2198a47d20aa1f306fb3f13a42c8f29c7de41bfef8e4df45d015d2cd04c9"
+      "sha256": "b7df45e6fa98a33e1f7e9771b300d7b2faf119aba1f3e61cabd529419ee99e2c"
     }
   },
   "prefix_byte_count": 690426,
   "proof_passed": true,
   "schema_version": "openencoder-origamold-masterfield-ape-package-v1",
   "zip_hashes": {
-    "Origamold.exe": "1be31c70c128ce708753234fc53a512c44238fd4cbda42a163c0f61c61d4299d",
-    "OrigamoldTui-linux-x86_64": "e6d09098a232184e83b9e77c2dc8ee123ae979b502b1be2299783da3f0ba1415",
-    "OrigamoldTui-macos-x86_64": "a93a2198a47d20aa1f306fb3f13a42c8f29c7de41bfef8e4df45d015d2cd04c9"
+    "Origamold.exe": "b1c222a3e763f759f42e8e821476fcd8dbb3094c629e80e74a1732a25adce6ab",
+    "OrigamoldTui-linux-x86_64": "34a5ae88bf9eaec435d6cee2961145219864fd20111802ad48e755efa6d495c6",
+    "OrigamoldTui-macos-x86_64": "b7df45e6fa98a33e1f7e9771b300d7b2faf119aba1f3e61cabd529419ee99e2c"
   },
   "zip_names": [
     "Origamold.exe",
