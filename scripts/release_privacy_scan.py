@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".json", ".md", ".py", ".zig", ".toml", ".yml", ".yaml", ".txt", ".cfg", ".ini"}
 TEXT_NAMES = {"LICENSE", "LICENSE-COMMERCIAL", "CHANGELOG", "CONTRIBUTING", "SECURITY"}
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
+BINARY_PATHS = {"bin/openencoder"}
 PRIVATE_TERMS = [
     "/home/" + "jus" + "ti",
     "Users\\" + "jus" + "ti",
@@ -49,17 +50,30 @@ def git_files() -> list[Path]:
     return [ROOT / line for line in completed.stdout.splitlines() if line.strip()]
 
 
+def is_binary_release_artifact(path: Path) -> bool:
+    try:
+        rel = path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return False
+    return rel in BINARY_PATHS or path.suffix.lower() in BINARY_SUFFIXES
+
+
 def should_scan(path: Path) -> bool:
     if ".git" in path.parts:
         return False
     if path.suffix in TEXT_SUFFIXES or path.name in TEXT_NAMES:
         return True
-    return path.suffix.lower() in BINARY_SUFFIXES
+    return is_binary_release_artifact(path)
 
 
 def scan_text(path: Path, text: str) -> list[dict[str, str]]:
     findings: list[dict[str, str]] = []
-    for term in PRIVATE_TERMS:
+    terms = PRIVATE_TERMS
+    if is_binary_release_artifact(path):
+        # Compilers and standard libraries may embed generic networking strings;
+        # binary release gates focus on project/private identifiers and paths.
+        terms = [term for term in PRIVATE_TERMS if term not in {"127.0." + "0.1", "local" + "host"}]
+    for term in terms:
         if term in text:
             findings.append({"path": str(path.relative_to(ROOT)), "pattern": term})
     if EMAIL_RE.search(text):

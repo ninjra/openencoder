@@ -24,7 +24,7 @@ jobs:
           scripts/prove_reference_replay.py
           scripts/prove_msmarco_replay.py
           scripts/prove_msmarco_full_parity.py
-          scripts/prove_origamold_release.py
+          scripts/prove_native_launcher.py
           scripts/release_privacy_scan.py
           tests/test_client_field_encoder_smoke.py
       - name: Validate requirements JSON
@@ -49,7 +49,7 @@ jobs:
       - name: Verify Groth16 positive and tamper fixture
         run: python3 client_field_encoder.py verify --proof docs/proofs/groth16_verification_proof.json
 
-  origamold:
+  native_launcher:
     if: ${{ github.event_name == 'workflow_dispatch' || github.repository_visibility == 'public' }}
     runs-on: ubuntu-latest
     steps:
@@ -57,9 +57,9 @@ jobs:
       - uses: mlugg/setup-zig@v2
         with:
           version: 0.16.0
-      - name: Build Origamold launcher
+      - name: Build native launcher
         run: zig build
-      - name: Test Origamold launcher
+      - name: Test native launcher
         run: zig build test
-      - name: Prove Origamold launcher
-        run: python3 scripts/prove_origamold_release.py
+      - name: Prove native launcher
+        run: python3 scripts/prove_native_launcher.py

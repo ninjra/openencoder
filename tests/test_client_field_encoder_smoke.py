@@ -365,7 +365,7 @@ def test_ci_runs_on_push_pull_request_and_snark() -> None:
     assert "push:" in workflow
     assert "pull_request:" in workflow
     assert "scripts/release_privacy_scan.py" in workflow
-    assert "scripts/prove_origamold_release.py" in workflow
+    assert "scripts/prove_native_launcher.py" in workflow
     assert "python3 -m pip install . pytest" in workflow
     assert "docs/proofs/groth16_verification_proof.json" in workflow
     assert "zig build test" in workflow

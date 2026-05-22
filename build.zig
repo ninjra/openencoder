@@ -27,16 +27,17 @@ pub fn build(b: *std.Build) void {
     inline for (release_targets) |record| {
         const target = b.resolveTargetQuery(record.target);
         const root_module = b.createModule(.{
-            .root_source_file = b.path("src/openencoder_origamold.zig"),
+            .root_source_file = b.path("src/openencoder_launcher.zig"),
             .target = target,
             .optimize = optimize,
             .link_libc = false,
         });
 
         const exe = b.addExecutable(.{
-            .name = "openencoder-origamold",
+            .name = "openencoder",
             .root_module = root_module,
         });
+        exe.root_module.strip = true;
 
         const installed = b.addInstallArtifact(exe, .{
             .dest_dir = .{ .override = .{ .custom = record.id } },
@@ -46,12 +47,13 @@ pub fn build(b: *std.Build) void {
 
     const native_target = b.standardTargetOptions(.{});
     const native_module = b.createModule(.{
-        .root_source_file = b.path("src/openencoder_origamold.zig"),
+        .root_source_file = b.path("src/openencoder_launcher.zig"),
         .target = native_target,
         .optimize = optimize,
     });
+    native_module.strip = true;
     const tests = b.addTest(.{ .root_module = native_module });
     const run_tests = b.addRunArtifact(tests);
-    const test_step = b.step("test", "Run OpenEncoder Origamold Zig tests");
+    const test_step = b.step("test", "Run OpenEncoder native launcher Zig tests");
     test_step.dependOn(&run_tests.step);
 }

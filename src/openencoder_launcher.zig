@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR Commercial
 const std = @import("std");
 
-const launcher_schema = "openencoder-origamold-launcher-v1";
+const launcher_schema = "openencoder-native-launcher-v1";
 const launcher_version = "1.0.0";
 const max_forwarded_args = 64;
 
@@ -51,7 +51,7 @@ pub fn main(init: std.process.Init) !void {
         return;
     }
 
-    std.debug.print("unknown_openencoder_origamold_command={s}\n", .{command});
+    std.debug.print("unknown_openencoder_launcher_command={s}\n", .{command});
     std.process.exit(2);
 }
 fn is(left: []const u8, right: []const u8) bool {
@@ -60,13 +60,13 @@ fn is(left: []const u8, right: []const u8) bool {
 
 fn printHelp() void {
     std.debug.print(
-        "OpenEncoder Origamold launcher\n\n" ++
+        "OpenEncoder native launcher\n\n" ++
         "Usage:\n" ++
-        "  openencoder-origamold --self-check\n" ++
-        "  openencoder-origamold requirements\n" ++
-        "  openencoder-origamold verify-groth16\n" ++
-        "  openencoder-origamold reference-replay\n" ++
-        "  openencoder-origamold python <client_field_encoder.py args...>\n\n" ++
+        "  openencoder --self-check\n" ++
+        "  openencoder requirements\n" ++
+        "  openencoder verify-groth16\n" ++
+        "  openencoder reference-replay\n" ++
+        "  openencoder python <client_field_encoder.py args...>\n\n" ++
         "Boundary:\n" ++
         "  The Python encoder remains the source of truth.\n" ++
         "  This launcher only dispatches OpenEncoder release commands.\n",
@@ -74,7 +74,7 @@ fn printHelp() void {
     );
 }
 fn printSelfCheck() void {
-    std.debug.print("openencoder_origamold=self_check_ok\n", .{});
+    std.debug.print("openencoder_launcher=self_check_ok\n", .{});
     std.debug.print("launcher_schema={s}\n", .{launcher_schema});
     std.debug.print("launcher_version={s}\n", .{launcher_version});
     std.debug.print("python_surface=client_field_encoder.py\n", .{});
@@ -134,7 +134,7 @@ fn runChild(init: std.process.Init, argv: []const []const u8) !void {
 
 test "self check vocabulary is OpenEncoder only" {
     const text =
-        "openencoder_origamold=self_check_ok\n" ++
+        "openencoder_launcher=self_check_ok\n" ++
         "launcher_schema=" ++ launcher_schema ++ "\n" ++
         "python_surface=client_field_encoder.py\n";
     try std.testing.expect(std.mem.indexOf(u8, text, "openencoder") != null);

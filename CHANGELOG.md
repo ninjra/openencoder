@@ -7,4 +7,4 @@
 - Local append-only JSONL ledger with hash-chain validation.
 - Source-backed local answer report and monospace table output.
 - Public-safe patent-pending wording and benchmark scaffold.
-- Optional Origamold launcher over the Python encoder release commands.
+- Optional native launcher over the Python encoder release commands.

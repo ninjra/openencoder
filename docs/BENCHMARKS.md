@@ -24,7 +24,7 @@ Generated:   2026-05-21
 | 08 | Fail-closed decode         | all blockers   | PASS           | tests/test_client_field_encoder_smoke.py |
 | 09 | CLI smoke                  | pass           | PASS           | pytest smoke output          |
 | 10 | Groth16 BN254 verifier      | valid/tamper   | PASS           | docs/proofs/groth16_verification_proof.json |
-| 11 | Origamold launcher proof    | build/check    | PASS           | docs/proofs/origamold_release_proof.json |
+| 11 | Native launcher proof     | build/check    | PASS           | docs/proofs/native_launcher_proof.json |
 +----+----------------------------+----------------+----------------+------------------------------+
 
 FULLBAR PROOF: NOT CLAIMED
@@ -210,7 +210,7 @@ Each benchmark update should include checked-in machine-readable artifacts under
 | msmarco_full_parity_proof.json | full local cache encode/decode parity proof      |
 | requirements_validation.json | requirements command JSON validation output       |
 | groth16_verification_proof.json | BN254 Groth16 positive/tampered verification proof |
-| origamold_release_proof.json | Origamold launcher build, self-check, hash, and leakage audit |
+| native_launcher_proof.json | Native launcher build, self-check, hash, and leakage audit |
 | tests/test_client_field_encoder_smoke.py | fail-closed, privacy, CLI smoke checks |
 +----------------------------+------------------------------------------------------+
 ```
@@ -285,14 +285,14 @@ Dataset links:
 +-------------------------------+-----------------------------------------------+
 ```
 
-## Origamold Release Proof
+## Native Launcher Proof
 
-The optional native launcher is validated by `scripts/prove_origamold_release.py`.
+The optional native launcher is validated by `scripts/prove_native_launcher.py`.
 It builds the single Zig source, runs the launcher self-check, hashes the binary
-and source files, and scans the build transcript for stale donor-project terms.
+and source files, and scans the build transcript for release-forbidden terms.
 
 ```bash
-python3 scripts/prove_origamold_release.py
+python3 scripts/prove_native_launcher.py
 ```
 
-The proof artifact is `docs/proofs/origamold_release_proof.json`.
+The proof artifact is `docs/proofs/native_launcher_proof.json`.

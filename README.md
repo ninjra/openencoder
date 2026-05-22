@@ -81,7 +81,7 @@ Send only the generated request payload and the non-secret submission manifest.
 
 ## Quick start
 
-OpenEncoder has no PyTorch, model weights, vector database, or heavy ML dependency. Install the package once so the required BN254 Groth16 pairing dependency is present for `emit`, `decode`, and `verify`. The optional Python `gui` command depends on host Tkinter support. The optional Origamold launcher is a native release-command shell over the OpenEncoder Python workflow.
+OpenEncoder has no PyTorch, model weights, vector database, or heavy ML dependency. Install the package once so the required BN254 Groth16 pairing dependency is present for `emit`, `decode`, and `verify`. The optional Python `gui` command depends on host Tkinter support. The optional native launcher is a native release-command shell over the OpenEncoder Python workflow.
 
 Use **file-backed inputs** for demos that need local answer recovery. Literal `--corpus` and `--query` inputs are useful for encoding smoke tests, but file paths are easier to verify during decode because the ledger can re-read and hash-check the source files.
 
@@ -178,7 +178,7 @@ The decoder writes JSON output and, when possible, a `.txt` report with monospac
 python3 client_field_encoder.py gui
 ```
 
-GUI mode requires Python Tkinter on the host system. This is the lightweight cross-platform debugging UI. The Origamold launcher below is the native release-command shell for users who want a compiled entry point.
+GUI mode requires Python Tkinter on the host system. This is the lightweight cross-platform debugging UI. The native launcher below is the native release-command shell for users who want a compiled entry point.
 
 ## Protocol flow
 
@@ -236,7 +236,7 @@ The reference Python client currently uses:
 +-------------------------+----------------------------------------------------------+
 ```
 
-The core encoder is integer-oriented and dependency-free on the default path. That makes it suitable for small edge builds and cross-platform native packaging, including APE-style distribution experiments, as long as the target supplies normal file I/O and SHA-256/HMAC primitives.
+The core encoder is integer-oriented and dependency-free on the default path. That makes it suitable for small edge builds and cross-platform native packaging, including native binary distribution experiments, as long as the target supplies normal file I/O and SHA-256/HMAC primitives.
 
 The signed `int16` typed-atom reference path is covered by deterministic replay/parity receipts. The only proof lane is the BN254 Groth16 reference topology path used by `emit` and verified during `decode`, with the standalone verifier fixture covered by `docs/proofs/groth16_verification_proof.json`. OpenEncoder still does not claim third-party semantic retrieval quality, a general circuit compiler, reusable trusted setup ceremony, Plonk verification, or a full patent embodiment.
 
@@ -291,7 +291,7 @@ Generated: 2026-05-21
 | Requirements command          | valid JSON  | PASS     | docs/proofs/requirements_validation.json   |
 | Groth16 topology proof        | emit/decode | PASS     | docs/proofs/reference_replay_proof.json    |
 | Groth16 BN254 verify          | valid/tamper| PASS     | docs/proofs/groth16_verification_proof.json |
-| Origamold launcher proof      | build/check | PASS     | docs/proofs/origamold_release_proof.json |
+| Native launcher proof        | build/check | PASS     | docs/proofs/native_launcher_proof.json |
 +-------------------------------+-------------+----------+--------------------------------------------+
 
 Measured full-cache result:
@@ -342,7 +342,7 @@ openencoder/
     prove_reference_replay.py       # deterministic reference replay proof
     prove_msmarco_replay.py         # MS MARCO replay proof harness
     prove_msmarco_full_parity.py    # full MS MARCO parity proof harness
-    prove_origamold_release.py      # native launcher build/self-check proof
+    prove_native_launcher.py       # native launcher build/self-check proof
     release_privacy_scan.py         # public-release private-data scanner
   docs/
     BENCHMARKS.md                  # benchmark dashboard scaffold
@@ -351,14 +351,14 @@ openencoder/
     PATENT_REFERENCE.md            # public-safe patent citation checklist
     README_DESIGN_NOTES.md         # README structure sources and design rationale
     RELEASE_CHECKLIST.md           # public-release readiness gate
-    ORIGAMOLD_APE.md               # native Origamold launcher notes
+    NATIVE_LAUNCHER.md             # native launcher notes
   .github/workflows/ci.yml         # Python, privacy, Groth16, and optional Zig CI
   SECURITY.md                      # security and private-data reporting policy
   CONTRIBUTING.md                  # contribution boundary and test expectations
   CHANGELOG.md                     # release history
   openencoder_logo.png              # project logo asset
-  build.zig                        # optional Origamold launcher build matrix
-  src/openencoder_origamold.zig    # single native OpenEncoder launcher source
+  build.zig                        # optional native launcher build matrix
+  src/openencoder_launcher.zig     # single native OpenEncoder launcher source
 ```
 
 ## CLI surface
@@ -382,7 +382,7 @@ Validation installs the required Groth16 dependency and runs the proof-backed pa
 
 ```bash
 python3 -m pip install . pytest
-python3 -m py_compile client_field_encoder.py openencoder_groth16.py scripts/prove_reference_replay.py scripts/prove_msmarco_replay.py scripts/prove_msmarco_full_parity.py scripts/prove_origamold_release.py scripts/release_privacy_scan.py
+python3 -m py_compile client_field_encoder.py openencoder_groth16.py scripts/prove_reference_replay.py scripts/prove_msmarco_replay.py scripts/prove_msmarco_full_parity.py scripts/prove_native_launcher.py scripts/release_privacy_scan.py
 python3 client_field_encoder.py requirements > /tmp/openencoder_requirements.json
 python3 -m json.tool /tmp/openencoder_requirements.json >/dev/null
 python3 scripts/release_privacy_scan.py
@@ -423,18 +423,18 @@ To reproduce the dataset cache and full parity proof on another machine, follow 
 The checked-in Groth16 artifact verifies a positive BN254 pairing-equation fixture and a tampered negative fixture. The reference replay artifact proves the current encode -> emit -> decode topology path, including Groth16 proof verification during decode.
 
 
-Optional Origamold launcher validation, if Zig is installed:
+Optional native launcher validation, if Zig is installed:
 
 ```bash
 zig build
 zig build test
-python3 scripts/prove_origamold_release.py
+python3 scripts/prove_native_launcher.py
 ```
 
 For the release burn-down and Patent Reference Edition boundary, see
 `docs/PATENT_REFERENCE_EDITION_MATRIX.md`.
 
-## Origamold Launcher
+## Native Launcher
 
 A separate Zig build provides a native OpenEncoder launcher while the Python encoder remains the source of truth. The launcher dispatches release commands such as requirements, Groth16 verification, and reference replay without embedding a second encoder.
 
@@ -442,15 +442,15 @@ A separate Zig build provides a native OpenEncoder launcher while the Python enc
 +-------------------+---------------------------------------------------+
 | Surface           | Status                                            |
 +-------------------+---------------------------------------------------+
-| Native entry      | Origamold launcher over OpenEncoder commands      |
-| Source count      | one Zig file: src/openencoder_origamold.zig       |
+| Native entry      | launcher over OpenEncoder commands               |
+| Source count      | one Zig file: src/openencoder_launcher.zig        |
 | Python bridge     | runs client_field_encoder.py and proof scripts    |
-| Proof artifact    | docs/proofs/origamold_release_proof.json          |
+| Proof artifact    | docs/proofs/native_launcher_proof.json           |
 | Leakage rule      | OpenEncoder vocabulary only                       |
 +-------------------+---------------------------------------------------+
 ```
 
-Details: `docs/ORIGAMOLD_APE.md`.
+Details: `docs/NATIVE_LAUNCHER.md`.
 
 ## Field-service integration checklist
 
